@@ -1,0 +1,47 @@
+.home-container {
+  padding: 20px;
+}
+
+.perfil {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  margin: 20px 0;
+  padding: 20px;
+}
+
+.perfil-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.perfil-img i {
+  font-size: 60px;
+  color: #009688;
+}
+
+.perfil-stats {
+  display: flex;
+  gap: 30px;
+  text-align: center;
+}
+
+.perfil-stats h2 {
+  margin: 0;
+  color: #009688;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.galeria img {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
