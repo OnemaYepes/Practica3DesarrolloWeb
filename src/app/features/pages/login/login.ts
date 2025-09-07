@@ -1,6 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink, Router } from '@angular/router';
+import { Auth } from '../../../shared/services/auth';
+import { User } from '../../../shared/interfaces/user';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-login',
@@ -12,6 +15,7 @@ export class Login {
 
   fb = inject(FormBuilder);
   router = inject(Router);
+  authService = inject(Auth);
 
   ruta = '/home';
 
@@ -27,21 +31,23 @@ export class Login {
 
   onLogin() {
     if (!this.loginForm.valid) {
-      alert('Faltan campos por diligenciar');
+      Swal.fire("Faltan campos por diligenciar");
       return;
     }
+    
+    let user = this.loginForm.value as User;
+    let loginResponse = this.authService.login(user);
 
-    let user = this.loginForm.value;
-    console.log(user);
-
-    let userString =localStorage.getItem(user.username!)
-
-
-    if(userString && user.password === JSON.parse(userString)['password']){
-      alert('Bienvenido de nuevo');
-      this.router.navigate([this.ruta]);
+    if(!!loginResponse.success){
+      Swal.fire("Ingreso exitoso");
+      this.router.navigate([loginResponse.redirectTo]);
+      return;
     } else {
-      alert('Usuario no encontrado o contraseña incorrecta');
+      Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: "Usuario o contraseña incorrecta",
+      });
       return;
     }
   }

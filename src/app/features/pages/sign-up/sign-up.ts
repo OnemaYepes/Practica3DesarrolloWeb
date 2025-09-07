@@ -1,6 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router,RouterLink } from '@angular/router';
+import { Auth } from '../../../shared/services/auth';
+import { User } from '../../../shared/interfaces/user';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-sign-up',
@@ -11,8 +14,8 @@ import { RouterLink } from '@angular/router';
 export class SignUp {
 
   fb = inject(FormBuilder);
-
-  ruta = '';
+  router = inject(Router);
+  authService = inject(Auth);
 
   title = 'Registro de usuario';
 
@@ -28,20 +31,24 @@ export class SignUp {
 
   onSignUp(){
     if(!this.signUpForm.valid){
-      alert('Faltan campos por diligenciar');
+      Swal.fire("Faltan campos por diligenciar");
       return;
     }
-    let user = this.signUpForm.value;
-    console.log(user);
+    let user = this.signUpForm.value as User;
 
-    if(localStorage.getItem(user.username!)){
-      alert('Usuario ya existe');
+    let signUpResponse = this.authService.signUp(user);
+
+    if(!!signUpResponse.success){
+      this.router.navigate([signUpResponse.redirectTo]);
+      return;
+    } else {
+      Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: signUpResponse.message,
+      });
       return;
     }
-
-    localStorage.setItem(user.username!, JSON.stringify(user));
-
-    //let user2 = JSON.parse(JSON.stringify(user))
 
   }
 
