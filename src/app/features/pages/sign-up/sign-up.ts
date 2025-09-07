@@ -36,6 +36,15 @@ export class SignUp {
     }
     let user = this.signUpForm.value as User;
 
+    if (!this.authService.validatePasswords(user)) {
+      Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: "Las contraseñas no coinciden",
+      });
+      return;
+    }
+
     let signUpResponse = this.authService.signUp(user);
 
     if(!!signUpResponse.success){

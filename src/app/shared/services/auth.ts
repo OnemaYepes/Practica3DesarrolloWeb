@@ -21,6 +21,10 @@ export class Auth {
 
   }
 
+  validatePasswords(user:User):boolean {
+    return user.password === user.rePassword;
+  }
+
   signUp(user:User):SignUpResponse {
 
     if (localStorage.getItem(user.username)) {
